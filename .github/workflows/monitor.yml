@@ -5,6 +5,8 @@ on:
     - cron: '17 * * * *'
   push:
     paths:
+      - 'monitor.py'
+      - 'monitoring_config.py'
       - 'monitoring/**'
       - '.github/workflows/monitor.yml'
 permissions:

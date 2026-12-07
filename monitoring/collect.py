@@ -2,11 +2,12 @@
 import sys,pathlib,json,datetime as dt,concurrent.futures,urllib.parse,urllib.request,os,re
 ROOT=pathlib.Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT));import monitor as m
 OUT=ROOT/'data';OUT.mkdir(exist_ok=True)
-ANALYSIS_VERSION='2026-11-01a'
+ANALYSIS_VERSION='2026-12-07a'
 m.FOREIGN_TERMS += ['West Bank','الضفة الغربية','Palestine','فلسطين','Gaza','غزة','Israel','إسرائيل','Syria','سوريا','Iraq','العراق']
 m.JORDAN_PLACES += ['عمان','عمّان','الزرقاء','السلط','الفحيص','الطفيلة','المفرق','وادي موسى','Amman','Zarqa','Tafilah','Mafraq','Fuheis','Wadi Musa']
 LOC=json.loads((ROOT/'monitoring/localities.json').read_text())
 PRIORITY=['السياحة الأردن','عماد حجازين','هيئة تنشيط السياحة','أردننا جنة','Jordan tourism','Jordan travel','Jordan travel advisory','الأردن تحذيرات السفر','الكرك سياحة','البترا سياح','العقبة سياحة','وادي رم سياحة']
+PRIORITY=list(dict.fromkeys(PRIORITY+m.monitoring_config.requested_queries()+m.monitoring_config.source_queries()))
 ALL=m.expanded_queries()
 for gov in sorted(set(x['governorate'] for x in LOC['items'])):
  rows=[x for x in LOC['items'] if x['governorate']==gov and x['type']=='locality']
